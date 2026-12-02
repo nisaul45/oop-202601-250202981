@@ -1,0 +1,190 @@
+@startuml
+title Class Diagram Aset-Pinjam
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam roundCorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #5D4037
+skinparam ArrowFontColor #5D4037
+
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #8D6E63
+  FontColor #4E342E
+}
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #5D4037
+  HeaderBackgroundColor #FFCC80
+  FontColor #3E2723
+  BackgroundColor<<abstract>> #FFFFFF
+  HeaderBackgroundColor<<abstract>> #F8BBD0
+  BackgroundColor<<record>> #FFFFFF
+  HeaderBackgroundColor<<record>> #D1C4E9
+}
+
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #5D4037
+  HeaderBackgroundColor #80CBC4
+  FontColor #3E2723
+}
+
+skinparam enum {
+  BackgroundColor #FFF59D
+  BorderColor #5D4037
+  HeaderBackgroundColor #FFF59D
+  FontColor #3E2723
+}
+
+hide circle
+hide empty members
+
+package "kontrak" {
+  interface DapatDipinjam <<interface>> {
+    + bisaDipinjam() : boolean
+  }
+  interface AturanDenda <<interface>> {
+    + hitung(aset : Aset, hariTerlambat : int) : long
+  }
+}
+
+package "model" {
+  abstract class Aset <<abstract>> {
+    - kode : String
+    - nama : String
+    - status : StatusAset
+    - kondisi : Kondisi
+    + getKode() : String
+    + getNama() : String
+    + getStatus() : StatusAset
+    + getKondisi() : Kondisi
+    + setNama(nama : String) : void
+    + setStatus(status : StatusAset) : void
+    + setKondisi(kondisi : Kondisi) : void
+    + bisaDipinjam() : boolean
+    + getJenis() : JenisAset
+    + hitungDenda(hariTerlambat : int) : long
+    # hitungDendaDasar(hariTerlambat : int) : long
+  }
+  class Ruang {
+    - kapasitas : int
+    + getKapasitas() : int
+    + getJenis() : JenisAset
+    + hitungDenda(hariTerlambat : int) : long
+  }
+  class Laptop {
+    - spesifikasi : String
+    - nomorInventaris : String
+    + getSpesifikasi() : String
+    + getNomorInventaris() : String
+    + getJenis() : JenisAset
+    + hitungDenda(hariTerlambat : int) : long
+  }
+  class AlatLab {
+    - laboratorium : String
+    - tingkatRisiko : TingkatRisiko
+    + getLaboratorium() : String
+    + getTingkatRisiko() : TingkatRisiko
+    + getJenis() : JenisAset
+    + hitungDenda(hariTerlambat : int) : long
+  }
+  class Peminjam <<record>> {
+    - id : String
+    - nama : String
+    + id() : String
+    + nama() : String
+  }
+  class Peminjaman {
+    - id : String
+    - peminjam : Peminjam
+    - aset : Aset
+    - mulai : LocalDateTime
+    - selesai : LocalDateTime
+    - status : StatusPeminjaman
+    + getId() : String
+    + getPeminjam() : Peminjam
+    + getAset() : Aset
+    + getMulai() : LocalDateTime
+    + getSelesai() : LocalDateTime
+    + getStatus() : StatusPeminjaman
+    + setStatusDariPenyimpanan(status : StatusPeminjaman) : void
+    + ubahStatus(baru : StatusPeminjaman) : void
+  }
+  enum StatusAset <<enumeration>>
+  enum Kondisi <<enumeration>>
+  enum JenisAset <<enumeration>>
+  enum TingkatRisiko <<enumeration>>
+  enum StatusPeminjaman <<enumeration>>
+}
+
+package "denda" {
+  class DendaFlat {
+    + hitung(aset : Aset, hariTerlambat : int) : long
+  }
+  class DendaProgresif {
+    - BATAS_HARI : int
+    + hitung(aset : Aset, hariTerlambat : int) : long
+  }
+}
+
+package "katalog" {
+  class KatalogAset {
+    - daftar : List<Aset>
+    + tambah(aset : Aset) : void
+    + semua() : List<Aset>
+    + cari(kata : String) : List<Aset>
+    + cari(kata : String, jenis : JenisAset) : List<Aset>
+  }
+}
+
+package "jadwal" {
+  class JadwalPeminjaman {
+    - daftar : List<Peminjaman>
+    - kuotaLaptop : int
+    # kuotaLaptop() : int
+    # daftarMutable() : List<Peminjaman>
+    + tambah(p : Peminjaman) : void
+    + bentrok(baru : Peminjaman) : boolean
+    + semuaUrutMulai() : List<Peminjaman>
+    + perAset() : Map<String, List<Peminjaman>>
+    + hapus(id : String) : boolean
+    + ajukan(baru : Peminjaman) : void
+  }
+}
+
+package "exception" {
+  class PeminjamanBentrokException {
+    + PeminjamanBentrokException()
+  }
+  class AsetPinjamException
+}
+
+' Pewarisan dan realisasi
+Aset ..|> DapatDipinjam
+Ruang --|> Aset
+Laptop --|> Aset
+AlatLab --|> Aset
+DendaFlat ..|> AturanDenda
+DendaProgresif ..|> AturanDenda
+PeminjamanBentrokException --|> AsetPinjamException
+
+' Asosiasi
+Aset "1" --> "1" StatusAset
+Aset "1" --> "1" Kondisi
+Aset "1" --> "1" JenisAset
+AlatLab "*" --> "1" TingkatRisiko
+Peminjaman "*" --> "1" StatusPeminjaman
+Peminjam "1" -- "*" Peminjaman
+Aset "1" -- "*" Peminjaman
+
+' Aggregation
+KatalogAset "1" o-- "*" Aset
+JadwalPeminjaman "1" o-- "*" Peminjaman
+
+' Dependency
+DendaFlat ..> Aset : memakai
+DendaProgresif ..> Aset : memakai
+JadwalPeminjaman ..> PeminjamanBentrokException : melempar
+@enduml

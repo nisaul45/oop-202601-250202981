@@ -1,0 +1,50 @@
+@startuml
+title Pengajuan Peminjaman
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #5D4037
+skinparam SequenceLifeLineBorderColor #8D6E63
+skinparam SequenceGroupBackgroundColor #FAFAFA
+skinparam SequenceGroupBorderColor #000000
+skinparam SequenceGroupHeaderFontColor #000000
+skinparam SequenceGroupBodyBackgroundColor #FFFFFF
+
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam participant {
+  BackgroundColor #f1efea
+  BorderColor #d4c7aa
+  FontColor #b58223
+}
+skinparam sequence {
+  ActivationBackgroundColor #FFF9C4
+  ActivationBorderColor #F9A825
+}
+
+actor Peminjam
+participant Peminjaman
+participant JadwalPeminjaman
+
+Peminjam -> Peminjaman : new Peminjaman(id, peminjam, aset, mulai, selesai)
+activate Peminjaman
+Peminjaman --> Peminjam : Peminjaman baru (status DIAJUKAN)
+deactivate Peminjaman
+
+Peminjam -> JadwalPeminjaman : ajukan(baru)
+activate JadwalPeminjaman
+
+JadwalPeminjaman -> JadwalPeminjaman : bentrok(baru)
+
+alt
+    JadwalPeminjaman --> Peminjam : throw PeminjamanBentrokException
+else
+    JadwalPeminjaman -> JadwalPeminjaman : tambah(baru)
+    JadwalPeminjaman --> Peminjam : berhasil (void)
+end
+
+deactivate JadwalPeminjaman
+@enduml
