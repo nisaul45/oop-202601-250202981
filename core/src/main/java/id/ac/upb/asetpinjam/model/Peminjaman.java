@@ -1,12 +1,32 @@
 package id.ac.upb.asetpinjam.model;
 
+import id.ac.upb.asetpinjam.exception.StatusTidakSahException;
 import java.time.LocalDateTime;
+import java.util.EnumMap;
+import java.util.EnumSet;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * Satu pengajuan peminjaman aset oleh seorang peminjam pada rentang waktu tertentu.
  * Konstruktor dan getter DISEDIAKAN dosen. Anda mengerjakan ubahStatus (minggu 9).
  */
 public class Peminjaman {
+
+    private static final Map<StatusPeminjaman, Set<StatusPeminjaman>> PERPINDAHAN_SAH =
+        new EnumMap<>(StatusPeminjaman.class);
+
+    static {
+    PERPINDAHAN_SAH.put(StatusPeminjaman.DIAJUKAN,
+            EnumSet.of(StatusPeminjaman.DISETUJUI, StatusPeminjaman.DITOLAK));
+    PERPINDAHAN_SAH.put(StatusPeminjaman.DISETUJUI,
+            EnumSet.of(StatusPeminjaman.DIPINJAM, StatusPeminjaman.DIBATALKAN));
+    PERPINDAHAN_SAH.put(StatusPeminjaman.DIPINJAM,
+            EnumSet.of(StatusPeminjaman.DIKEMBALIKAN, StatusPeminjaman.TERLAMBAT));
+    PERPINDAHAN_SAH.put(StatusPeminjaman.TERLAMBAT,
+            EnumSet.of(StatusPeminjaman.DIKEMBALIKAN));
+}
+
 
     private final String id;
     private final Peminjam peminjam;
@@ -63,6 +83,11 @@ public class Peminjaman {
      * docs/aturan-bisnis.md. Jika tidak sah, lempar StatusTidakSahException (dengan pesan jelas).
      */
     public void ubahStatus(StatusPeminjaman baru) {
-        throw new UnsupportedOperationException("TODO minggu 9: Peminjaman.ubahStatus");
+        Set<StatusPeminjaman> tujuanSah =
+            PERPINDAHAN_SAH.getOrDefault(status, EnumSet.noneOf(StatusPeminjaman.class));
+        if (baru == null || !tujuanSah.contains(baru)) {
+            throw new StatusTidakSahException(status, baru);
+        }
+        this.status = baru;
     }
 }
