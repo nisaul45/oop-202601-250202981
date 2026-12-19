@@ -10,7 +10,7 @@
 
     ![hasil pengujian](screenshot/hasiltestminggu10.png)
 
-    Tautan commit: 
+    Tautan commit: https://github.com/nisaul45/oop-202601-250202981/commit/582c946ee5ce72c03c9b54b993ae3a0d5d9c1315
 
 4. **Keputusan dan asumsi**: 
     Keputusan yang saya pakai sudah ada di `docs/asumsi.md`.
