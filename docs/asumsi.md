@@ -42,3 +42,10 @@ Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubah
 - Alasan: Pengajuan yang ditolak atau dibatalkan tidak lagi menggunakan aset. Pengajuan yang belum disetujui juga belum termasuk peminjaman aktif.
 - Dampak ke kode: `JadwalPeminjaman.bentrok` mengabaikan status DITOLAK dan DIBATALKAN. `JadwalPeminjaman.ajukan` hanya menghitung laptop berstatus DISETUJUI dan DIPINJAM untuk kuota. 
 - Tes yang membuktikan: di `core/src/test/java/id/ac/upb/asetpinjam/mahasiswa/JadwalKeputusanTest`
+
+## A-04: aturan atribut di AsetFactory 
+- Pertanyaan:  Apa yang terjadi jika atribut yang diberikan ke AsetFactory.buat jumlahnya salah, angkanya tidak valid, atau kapasitas ruang nol atau negatif?
+- Keputusan: Ditolak dengan IllegalArgumentException. Ruang butuh 1 atribut, laptop 2, alat lab 2. Kapasitas ruang harus angka bulat lebih dari nol.
+- Alasan: Atribut lebih atau angka aneh biasanya tanda salah input. Lebih aman ditolak sejak awal.
+- Dampak ke kode: AsetFactory.buat, method cekJumlah, dan Integer.parseInt yang dibungkus jadi IllegalArgumentException.
+- Tes yang membuktikan: FactoryDendaTest.ruang_atributKelebihan_ditolak dan FactoryDendaTest.ruang_kapasitasNolAtauNegatif_ditolak
