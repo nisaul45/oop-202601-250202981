@@ -1,9 +1,9 @@
-# Laporan Singkat minggu 10
+# Laporan Singkat minggu 10 : Design Pattern dan Testing
 
-1. **Tujuan dan ruang lingkup**
+1. **Tujuan dan ruang lingkup**:
     Minggu ini (10) saya membuat dua pola desain. Pertama yaitu pola Factory (AsetFactory), yaitu satu tempat untuk membuat aset Ruang, Laptop, dan Alat Lab. Lalu, yang kedua yaitu pola Strategy (LayananDenda), yaitu aturan denda yang bisa diganti-ganti. Selanjutnya, saya juga membuat test sendiri.
     
-2. **Desain**
+2. **Desain**:
     Untuk AsetFactory.buat  menerima jenis aset dan daftar atribut, lalu mengembalikan objek yang sesuai. Semua pengecekan input (jumlah atribut, angka, jenis null) ada di satu tempat. Terus untuk LayananDenda menerima AturanDenda lewat konstruktor dan hanya meneruskan perhitungan ke aturan itu. Jadi aturan denda bisa diganti (flat atau progresif) tanpa mengubah LayananDenda.
 
 3. **Hasil**: 
