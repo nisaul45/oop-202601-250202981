@@ -12,7 +12,7 @@
 
 3. **Hasil**
 ![hasil](screenshot/hasiltesminggu11.png)
-Tautan commit:
+Tautan commit: https://github.com/nisaul45/oop-202601-250202981/commit/01781834f0ba6a7600ef18078a764b1a539cb6a0
 
 4. **Keputusan dan asumsi**
     
