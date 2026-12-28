@@ -49,3 +49,10 @@ Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubah
 - Alasan: Atribut lebih atau angka aneh biasanya tanda salah input. Lebih aman ditolak sejak awal.
 - Dampak ke kode: AsetFactory.buat, method cekJumlah, dan Integer.parseInt yang dibungkus jadi IllegalArgumentException.
 - Tes yang membuktikan: FactoryDendaTest.ruang_atributKelebihan_ditolak dan FactoryDendaTest.ruang_kapasitasNolAtauNegatif_ditolak
+
+## A-05: penyimpanan berbagai jenis aset dalam satu tabel
+- Pertanyaan: Bagaimana cara menyimpan data ruang, laptop, dan alat lab ke dalam database?
+- Keputusan: Menggunakan satu tabel `aset` untuk menyimpan semua jenis aset, dengan kolom khusus sesuai atribut masing-masing jenis aset.
+- Alasan: Karena biar struktur database lebih sederhana dan semua jenis aset dapat dikelola melalui satu DAO.
+- Dampak ke kode: JdbcAsetDAO menggunakan kolom jenis, kapasitas, spesifikasi, nomor_inventaris, laboratorium, dan tingkat_risiko. 
+- Tes yang membuktikan: Minggu11DaoTest, yaitu tes penyimpanan dan pencarian Ruang serta Laptop.
