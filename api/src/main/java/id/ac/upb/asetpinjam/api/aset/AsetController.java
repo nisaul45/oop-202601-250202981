@@ -1,5 +1,6 @@
 package id.ac.upb.asetpinjam.api.aset;
 
+import java.net.URI;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -30,21 +31,29 @@ public class AsetController {
 
     @PostMapping
     public ResponseEntity<AsetResponse> buat(@RequestBody AsetRequest permintaan) {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetController.buat");
+        
+        AsetResponse response = service.buat(permintaan);
+
+        return ResponseEntity
+                .created(URI.create("/api/aset/" + response.kode()))
+                .body(response);
     }
 
     @GetMapping
     public List<AsetResponse> semua() {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetController.semua");
+        return service.semua();
     }
 
     @GetMapping("/{kode}")
     public AsetResponse cari(@PathVariable String kode) {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetController.cari");
+        return service.cari(kode);
     }
 
     @DeleteMapping("/{kode}")
     public ResponseEntity<Void> hapus(@PathVariable String kode) {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetController.hapus");
+        
+        service.hapus(kode);
+
+        return ResponseEntity.noContent().build();
     }
 }
